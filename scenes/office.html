@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Секретный этаж</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #181827;
+        --panel: #242437;
+        --text: #f3eee9;
+        --muted: #a9a7ba;
+        --line: #454358;
+        --accent: #e7bc8c;
+        --cyan: #83c1bb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 20px;
+        border-bottom: 1px solid var(--line);
+        background: #222234;
+        flex-shrink: 0;
+      }
+      h1 {
+        font-size: 17px;
+        margin: 0;
+        font-weight: 650;
+        letter-spacing: -0.3px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 3px;
+      }
+      .pill {
+        border-radius: 8px;
+        color: #c2e0d9;
+        background: #354f50;
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 264px minmax(0, 1fr);
+        flex: 1;
+        min-height: 0;
+      }
+      .workspace > aside {
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+        padding: 16px;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      label {
+        font-weight: 550;
+        font-size: 12px;
+        color: #d0ccdb;
+        display: block;
+        margin-bottom: 7px;
+      }
+      .section-title {
+        font-size: 12px;
+        color: #a6a2b6;
+        margin-bottom: 8px;
+      }
+      select,
+      button,
+      input {
+        font: inherit;
+      }
+      select,
+      button {
+        background: #323249;
+        border: 1px solid #525067;
+        color: #f5eee8;
+        border-radius: 7px;
+        padding: 10px 12px;
+        width: 100%;
+        text-align: left;
+      }
+      select:focus,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #e8bc83;
+        outline-offset: 2px;
+      }
+      button:hover {
+        background: #45445b;
+        cursor: pointer;
+      }
+      button.active {
+        background: #604e43;
+        border: 1px solid #e4b481;
+        color: #ffe8ce;
+      }
+      .switches {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .switches button {
+        text-align: center;
+        font-size: 12px;
+        padding: 8px;
+      }
+      .room-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 400px;
+        overflow: auto;
+      }
+      .room-list button {
+        border: 0;
+        background: transparent;
+        padding: 7px 9px;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        font-size: 13px;
+        color: #d2cddd;
+      }
+      .room-list button:hover {
+        background: #34344b;
+      }
+      .room-list button.selected {
+        background: #3f3c51;
+        color: #f5ddbd;
+      }
+      .room-list button span.locked {
+        font-size: 11px;
+        color: #bbacb7;
+      }
+      .room-list button span.state {
+        font-size: 10px;
+        color: #91b8a8;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #c5c0d0;
+        font-size: 12px;
+        margin: 0;
+        cursor: pointer;
+      }
+      .check input {
+        accent-color: #e4b481;
+      }
+      .zoomrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .zoomrow input {
+        flex: 1;
+        accent-color: #e4b481;
+        width: 50%;
+      }
+      .zoomrow output {
+        font-variant-numeric: tabular-nums;
+        color: #e7bc8c;
+        font-size: 12px;
+      }
+      .small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .game {
+        min-width: 0;
+        min-height: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: #1c1c2c;
+      }
+      .view {
+        flex: 1;
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        image-rendering: pixelated;
+        outline: none;
+        touch-action: none;
+      }
+      .hud {
+        background: #252538ed;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+        min-height: 46px;
+      }
+      .hud .location {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .hud .info {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .notice {
+        position: absolute;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        background: #211e2ce8;
+        border: 1px solid #6d6279;
+        border-radius: 8px;
+        color: #f3dbb7;
+        padding: 11px 16px;
+        max-width: 90%;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .notice.show {
+        opacity: 1;
+      }
+      .bottom {
+        border-top: 1px solid var(--line);
+        padding: 9px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        background: #28283b;
+        color: #b9b5c8;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        padding: 2px 6px;
+        border: 1px solid #66637c;
+        border-radius: 5px;
+        background: #35354a;
+        color: #eee9e4;
+        font-size: 12px;
+        margin-right: 2px;
+      }
+      .dpad {
+        position: absolute;
+        right: 14px;
+        bottom: 15px;
+        display: none;
+        grid-template-columns: repeat(3, 62px);
+        grid-template-rows: repeat(2, 52px);
+        gap: 4px;
+      }
+      .dpad button {
+        text-align: center;
+        padding: 0;
+        touch-action: none;
+        user-select: none;
+        background: #2c2d42d9;
+      }
+      .dpad button[data-dir="up"] {
+        grid-column: 2;
+      }
+      .dpad button[data-dir="left"] {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .dpad button[data-dir="down"] {
+        grid-column: 2;
+        grid-row: 2;
+      }
+      .dpad button[data-dir="right"] {
+        grid-column: 3;
+        grid-row: 2;
+      }
+      .loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #1c1c2c;
+        color: #f2cfa0;
+      }
+      .mobilebar {
+        display: none;
+      }
+      .error {
+        color: #ffb6b0;
+      }
+      @media (max-width: 800px) {
+        header {
+          padding: 10px 12px;
+        }
+        h1 {
+          font-size: 15px;
+        }
+        .pill {
+          display: none;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        .workspace > aside {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 9px;
+          padding: 9px;
+        }
+        .room-list {
+          display: none;
+        }
+        .aside-desktop {
+          display: none;
+        }
+        .mobilebar {
+          display: block;
+        }
+        .game .hud {
+          min-height: 36px;
+          padding: 6px 10px;
+        }
+        .game .hud .info {
+          display: none;
+        }
+        .bottom {
+          font-size: 10px;
+          padding: 8px;
+        }
+        .dpad {
+          display: grid;
+        }
+        .notice {
+          bottom: 135px;
+        }
+        label {
+          margin-bottom: 3px;
+          font-size: 11px;
+        }
+        .switches button {
+          padding: 7px;
+        }
+        .zoomrow {
+          gap: 4px;
+        }
+        .mobilebar select {
+          padding: 7px;
+          font-size: 12px;
+        }
+      }
+      @media (pointer: coarse) {
+        .dpad {
+          display: grid;
+        }
+      }
+      .legend {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 8px;
+        color: #c5c0d0;
+        font-size: 11px;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        background: var(--m);
+      }
+      .inspect {
+        font-size: 12px;
+        background: #1f2031;
+        border: 1px solid #49475e;
+        border-radius: 8px;
+        padding: 10px;
+        color: #e5e0dc;
+        min-height: 44px;
+      }
+      .inspect strong {
+        color: #f4dfb9;
+      }
+      .inspect .small {
+        margin-top: 4px;
+      }
+      .prompt {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #222132ef;
+        border: 1px solid #777185;
+        border-radius: 8px;
+        padding: 7px 12px;
+        color: #f5e1bc;
+        display: none;
+        pointer-events: none;
+        white-space: nowrap;
+        box-shadow: 0 3px 14px #14132055;
+      }
+      .prompt.show {
+        display: block;
+      }
+      .notice {
+        bottom: 59px;
+      }
+      .action-btn {
+        width: auto;
+        padding: 5px 12px;
+        text-align: center;
+        color: #f4debd;
+      }
+      .marker-check {
+        grid-column: span 2;
+      }
+      @media (max-width: 800px) {
+        .legend {
+          display: none;
+        }
+        .inspect {
+          display: none;
+        }
+        .marker-check {
+          grid-column: auto;
+        }
+        .prompt {
+          bottom: 74px;
+          font-size: 11px;
+          left: 8px;
+          transform: none;
+        }
+        .notice {
+          bottom: 115px;
+        }
+        .action-btn {
+          padding: 3px 7px;
+        }
+      }
+      .stats-overlay {
+        position: absolute;
+        inset: 0;
+        background: #151523a8;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        padding: 16px;
+        backdrop-filter: blur(3px);
+      }
+      .stats-overlay.open {
+        display: flex;
+      }
+      .stats-panel {
+        width: min(440px, 100%);
+        background: #29283e;
+        border: 1px solid #6b6178;
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 12px 50px #09091499;
+        color: #f7eee3;
+      }
+      .stats-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .stats-top h2 {
+        margin: 0;
+        font-size: 21px;
+        color: #f5dbad;
+      }
+      .stats-close {
+        width: auto;
+        padding: 6px 12px;
+        text-align: center;
+      }
+      .statrow {
+        margin-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 15px;
+      }
+      .statrow strong {
+        font-variant-numeric: tabular-nums;
+        color: #f5dfb8;
+      }
+      .meter {
+        height: 13px;
+        border: 1px solid #5a586c;
+        background: #1a1b2b;
+        border-radius: 5px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .meter div {
+        height: 100%;
+        width: 0;
+        background: #69c9b8;
+        transition: width 0.25s;
+      }
+      .meter.energy div {
+        background: #e8bc83;
+      }
+      .sources {
+        display: flex;
+        gap: 7px;
+        margin-top: 8px;
+      }
+      .source {
+        height: 11px;
+        flex: 1;
+        background: #1a1b2b;
+        border: 1px solid #5a586c;
+        border-radius: 4px;
+      }
+      .source.on {
+        background: #69c9b8;
+        border-color: #69c9b8;
+      }
+      .review-controls {
+        margin-top: 23px;
+        border-top: 1px solid #4d4a61;
+        padding-top: 14px;
+        color: #b5b0c1;
+        font-size: 12px;
+      }
+      .review-controls .switches {
+        margin-top: 9px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .review-controls button:last-child {
+        grid-column: span 2;
+      }
+      .activity-panel {
+        max-width: 480px;
+      }
+      .activity-content {
+        margin-top: 16px;
+      }
+      .activity-content.hidden {
+        display: none;
+      }
+      .film-screen {
+        background: #151f38;
+        border: 2px solid #676a89;
+        box-shadow: inset 0 0 25px #0f1729;
+        border-radius: 7px;
+        padding: 24px 20px;
+        text-align: center;
+        color: #e8e4d7;
+        margin-bottom: 12px;
+      }
+      .film-screen h3 {
+        margin: 8px 0;
+        font-size: 25px;
+        color: #dcf4f4;
+      }
+      .film-screen p {
+        min-height: 75px;
+        margin: 12px 0 0;
+        line-height: 1.55;
+      }
+      .film-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .film-nav button {
+        text-align: center;
+      }
+      .activity-content p {
+        color: #d7d1dc;
+        line-height: 1.55;
+      }
+      .arcade-keys {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .arcade-keys button {
+        text-align: center;
+        font-size: 25px;
+        color: #f6dfa3;
+        padding: 10px;
+      }
+      .arcade-keys button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      .arcade-pattern {
+        min-height: 55px;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        letter-spacing: 5px;
+        border: 1px solid #5b627d;
+        background: #182035;
+        border-radius: 7px;
+        color: #d4f5ff;
+      }
+      .activity-main {
+        text-align: center;
+      }
+      .key-hint {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #b5b0c1;
+      }
+      .activity-panel {
+        width: min(650px, 100%);
+        max-width: 650px;
+        max-height: 95%;
+        overflow: auto;
+      }
+      .inspect-art {
+        display: block;
+        max-width: 100%;
+        max-height: 40vh;
+        margin: 0 auto 12px;
+        object-fit: contain;
+        image-rendering: pixelated;
+      }
+      .film-thumb {
+        max-height: 115px;
+        max-width: 88px;
+        object-fit: contain;
+        margin: 0 auto 8px;
+        display: block;
+        border-radius: 4px;
+      }
+      .film-thumb[hidden] {
+        display: none;
+      }
+      .film-settings {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #b5b0c1;
+      }
+      .film-settings input,
+      .film-settings textarea {
+        width: 100%;
+        margin: 5px 0;
+        background: #1f2031;
+        color: #f5eee8;
+        border: 1px solid #525067;
+        border-radius: 5px;
+        padding: 7px;
+      }
+      .film-settings textarea {
+        min-height: 60px;
+      }
+      .gallery-choices {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+      }
+      .gallery-choices button {
+        text-align: center;
+        padding: 6px;
+        font-size: 12px;
+      }
+      .inspect-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .inspect-actions button {
+        flex: 1;
+        min-width: 110px;
+        text-align: center;
+      }
+      .inspect-text {
+        white-space: pre-wrap;
+      }
+      .portrait-art {
+        max-height: 170px;
+      }
+      .film-screen {
+        padding: 14px;
+      }
+      .film-screen p {
+        min-height: 0;
+      }
+      .play header,
+      .play .workspace > aside,
+      .play .hud,
+      .play .review-controls,
+      .play .film-settings {
+        display: none !important;
+      }
+      .play .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+      }
+
+      .q-hud {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        max-width: min(660px, calc(100% - 24px));
+        padding: 7px 12px;
+        border: 1px solid #6d6279;
+        border-radius: 7px;
+        background: #282135ee;
+        color: #f6e8d6;
+        pointer-events: none;
+      }
+      .q-dialog {
+        width: min(1120px, calc(100% - 24px));
+        max-height: 92dvh;
+        background: #342b41;
+        color: #f6e8d6;
+        border: 2px solid #947584;
+        border-radius: 12px;
+        padding: clamp(12px, 2.4vw, 25px);
+        box-shadow: 0 12px 40px #110c17aa;
+        overflow: auto;
+      }
+      .q-dialog::backdrop {
+        background: #15121ccb;
+      }
+      .q-dialog button {
+        width: auto;
+        background: #55445f;
+        color: #ffe9cd;
+        border: 1px solid #b0929b;
+        border-radius: 6px;
+        padding: 8px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .q-dialog button:hover,
+      .q-dialog button[aria-pressed="true"] {
+        background: #786179;
+      }
+      .q-dialog button:focus-visible,
+      .q-dialog [role="button"]:focus-visible {
+        outline: 3px solid #ffdc95;
+        outline-offset: 3px;
+      }
+      .q-dialog h2 {
+        margin: 0 0 0.45em;
+      }
+      .q-dialog p {
+        margin: 0.45em 0 0.75em;
+      }
+      .q-dialog a {
+        color: #ffd69c;
+      }
+      .q-bar,
+      .q-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .q-bar {
+        justify-content: space-between;
+      }
+      .q-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .q-dialogue {
+        display: grid;
+        grid-template-columns: clamp(66px, 15vw, 150px) minmax(0, 1fr);
+        gap: 18px;
+        font-size: clamp(14px, 2vw, 18px);
+      }
+      .q-portrait,
+      .q-base {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+      }
+      .q-art {
+        position: relative;
+        margin: 0 auto 12px;
+      }
+      .q-slot,
+      .q-overlay {
+        position: absolute;
+      }
+      .q-dialog button.q-slot {
+        transform: translate(-50%, -100%);
+        background: transparent;
+        padding: 0;
+        border: 1px solid transparent;
+        aspect-ratio: 1;
+      }
+      .q-dialog button.q-slot:hover,
+      .q-dialog button.q-slot.selected {
+        border-color: #e7bc8c;
+        background: #ffd79120;
+      }
+      .q-slot img,
+      .q-book img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        image-rendering: pixelated;
+      }
+      .q-solved,
+      .q-dialog .q-solved .q-slot {
+        outline: 2px solid #86e8ae;
+        box-shadow: 0 0 10px #86e8ae90;
+      }
+      .q-exhibit,
+      .q-book-preview,
+      .q-workshop {
+        display: block;
+        margin: auto;
+        max-height: 200px;
+        max-width: 100%;
+        object-fit: contain;
+        image-rendering: pixelated;
+      }
+      .q-note {
+        background-color: #e9cfaa;
+        background-size: 100% 100%;
+        background-position: center;
+        color: #392c31;
+        padding: clamp(20px, 3vw, 42px) clamp(15px, 3.8vw, 52px);
+        max-height: 64vh;
+        overflow: auto;
+        border-radius: 8px;
+      }
+      .q-note li {
+        margin-bottom: 6px;
+      }
+      .q-hint {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .q-feedback {
+        color: #ffdc95;
+      }
+      .q-dialog button.q-book,
+      .q-dialog button.q-display {
+        background: transparent;
+        padding: 0;
+        border: 0;
+      }
+      .q-dialog button.q-display {
+        font: bold clamp(8px, 2vw, 24px)/1.15 monospace;
+        color: #ff796a;
+        text-shadow: 0 0 7px #ff5b56;
+      }
+      .q-powered .q-book {
+        filter: drop-shadow(0 0 12px #9fffb6);
+      }
+      .q-dialog .q-powered .q-display {
+        color: #8ef5ce;
+        text-shadow: 0 0 7px #56e3bb;
+      }
+      .q-powered .q-lamp {
+        background: #b9ffcf;
+        box-shadow: 0 0 8px #38d99f;
+        border-radius: 4px;
+      }
+      .q-energy-flow {
+        position: absolute;
+        top: 51%;
+        left: 47%;
+        width: 26%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          #a7ffd6 55%,
+          transparent 100%
+        );
+        background-size: 50% 100%;
+        animation: q-flow 0.8s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes q-flow {
+        to {
+          background-position: 100% 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .q-energy-flow {
+          animation: none;
+        }
+      }
+      .q-wires {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .q-wires [role="button"] {
+        cursor: grab;
+      }
+      .q-wires text {
+        pointer-events: none;
+        user-select: none;
+      }
+      @media (max-width: 650px) {
+        .q-grid {
+          grid-template-columns: 1fr;
+        }
+        .q-note {
+          max-height: 34vh;
+        }
+      }
+
+      .progress-hud {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 3;
+        max-width: min(240px, 55%);
+        padding: 7px 10px;
+        background: #282135ee;
+        color: #f6e8d6;
+        border: 1px solid #6d6279;
+        border-radius: 7px;
+      }
+      .progress-hud summary {
+        cursor: pointer;
+      }
+      .progress-hud ol {
+        list-style: none;
+        padding: 0;
+        margin: 6px 0 0;
+        max-height: 30vh;
+        overflow: auto;
+      }
+      .progress-hud li {
+        padding: 3px 0;
+      }
+      .progress-hud li.done {
+        text-decoration: line-through;
+        color: #c5cfbd;
+      }
+      .progress-hud li.done::before {
+        content: "✓ ";
+        display: inline-block;
+        text-decoration: none;
+        margin-right: 4px;
+      }
+      .q-hud {
+        max-width: min(610px, calc(100% - 255px));
+      }
+      .game-toasts {
+        position: fixed;
+        right: 12px;
+        bottom: 72px;
+        display: grid;
+        gap: 6px;
+        width: min(290px, calc(100vw - 24px));
+        z-index: 40;
+        pointer-events: none;
+      }
+      .game-toast {
+        background: #32283eed;
+        color: #fff4df;
+        border: 1px solid #927988;
+        border-radius: 7px;
+        padding: 7px 11px;
+        box-shadow: 0 3px 12px #160e1b70;
+      }
+      .game-toast strong {
+        display: block;
+        color: #ffdc95;
+      }
+      .dialogue-window {
+        position: fixed;
+        inset: auto 0 12px;
+        margin: 0 auto;
+        width: min(680px, calc(100% - 24px));
+        max-height: 65dvh;
+        padding: 12px 16px;
+      }
+      .dialogue-window::backdrop {
+        background: #15121c42;
+      }
+      .dialogue-window .q-dialogue {
+        grid-template-columns: clamp(48px, 12vw, 80px) 1fr;
+        gap: 12px;
+        font-size: 15px;
+      }
+      .dialogue-window .q-bar {
+        margin-bottom: 4px;
+      }
+      .dialogue-window p {
+        min-height: 2.5em;
+        margin: 4px 0 8px;
+      }
+      .dialogue-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .dialogue-actions input {
+        max-width: 100%;
+        padding: 7px 9px;
+        font: inherit;
+        color: inherit;
+        background: #211b2c;
+        border: 1px solid #927988;
+        border-radius: 5px;
+      }
+      @media (max-width: 600px) {
+        .q-hud {
+          max-width: calc(65% - 24px);
+        }
+        .progress-hud {
+          max-width: 35%;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="workspace">
+
+      <main class="game">
+
+        <div class="view" id="view">
+          <canvas
+            id="canvas"
+            tabindex="0"
+            aria-label="Интерактивная игровая карта офиса"
+          ></canvas>
+          <div class="loading" id="loading">Загружаем новые спрайты…</div>
+          <div id="notice" class="notice"></div>
+          <div id="prompt" class="prompt"></div>
+          <div
+            id="statsOverlay"
+            class="stats-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Статистика офиса"
+          >
+            <div class="stats-panel">
+              <div class="stats-top">
+                <h2>Статистика офиса</h2>
+                <button
+                  class="stats-close"
+                  id="statsClose"
+                  aria-label="Закрыть"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="statrow">
+                <span>Атмосфера поддержки</span
+                ><strong id="atmosValue">0%</strong>
+              </div>
+              <div class="meter"><div id="atmosBar"></div></div>
+              <div class="statrow">
+                <span>Источники</span><strong id="sourceValue">0/3</strong>
+              </div>
+              <div class="sources">
+                <div id="source0" class="source"></div>
+                <div id="source1" class="source"></div>
+                <div id="source2" class="source"></div>
+              </div>
+              <button id="statsAchievement" hidden>Хочу получить ачивку</button>
+
+            </div>
+          </div>
+          <div
+            id="activityOverlay"
+            class="stats-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Действие"
+          >
+            <div class="stats-panel activity-panel">
+              <div class="stats-top">
+                <h2 id="activityTitle"></h2>
+                <button
+                  class="stats-close"
+                  id="activityClose"
+                  aria-label="Закрыть"
+                >
+                  ✕
+                </button>
+              </div>
+              <div id="cinemaContent" class="activity-content hidden">
+                <div class="film-screen">
+                  <img
+                    id="filmThumb"
+                    class="film-thumb"
+                    hidden
+                    alt="Обложка фильма"
+                  />
+                  <div id="filmNumber" class="small"></div>
+                  <div id="filmPosterPlaceholder" class="film-poster">Место для постера</div>
+                  <h3 id="filmTitle"></h3>
+                  <a id="filmLink" target="_blank" rel="noopener noreferrer">Открыть фильм</a>
+                  <p id="filmReview"></p>
+                </div>
+                <div class="film-nav">
+                  <button id="filmPrev">← Предыдущий</button
+                  ><button id="filmNext">Следующий →</button>
+                </div>
+                <div class="key-hint">
+                  ← / → — переключить фильм. Демонстрационный список.
+                </div>
+
+              </div>
+              <div id="inspectContent" class="activity-content hidden">
+                <img id="inspectArt" class="inspect-art" alt="" />
+                <h3 id="inspectHeading"></h3>
+                <div id="inspectText" class="inspect-text"></div>
+                <div
+                  id="exhibitChoices"
+                  class="gallery-choices"
+                  style="display: none; margin: 12px 0"
+                >
+                  <button id="exhibit0">1</button
+                  ><button id="exhibit1">2</button
+                  ><button id="exhibit2">3</button
+                  ><button id="exhibit3">4</button
+                  ><button id="exhibit4">5</button
+                  ><button id="exhibit5">6</button
+                  ><button id="exhibit6">7</button
+                  ><button id="exhibit7">8</button
+                  ><button id="exhibit8">9</button>
+                </div>
+                <div class="inspect-actions" style="margin-top: 12px">
+                  <button id="inspectPrev">Назад</button
+                  ><button id="inspectNext">Далее</button
+                  ><button id="inspectAction">Взаимодействовать</button>
+                </div>
+                <p id="inspectResult" aria-live="polite"></p>
+              </div>
+              <div id="boothContent" class="activity-content hidden">
+                <p>
+                  Здесь можно на минуту выключиться из рабочего шума. Представь,
+                  что все сложные задачи остались снаружи.
+                </p>
+                <button class="activity-main" id="boothAction">
+                  Выпустить пар
+                </button>
+                <p id="boothResult" aria-live="polite"></p>
+              </div>
+              <div id="arcadeContent" class="activity-content hidden">
+                <p id="arcadeInstructions">
+                  Запомни символы, затем повтори их в правильном порядке.
+                </p>
+                <div id="arcadePattern" class="arcade-pattern">❄ ✦ ◆</div>
+                <div class="arcade-keys">
+                  <button id="arcade0">❄</button><button id="arcade1">✦</button
+                  ><button id="arcade2">◆</button>
+                </div>
+                <button id="arcadeBegin" class="activity-main">Начать</button>
+                <p id="arcadeResult" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+          <div class="dpad">
+            <button data-dir="up" aria-label="Вверх">↑</button
+            ><button data-dir="left" aria-label="Влево">←</button
+            ><button data-dir="down" aria-label="Вниз">↓</button
+            ><button data-dir="right" aria-label="Вправо">→</button>
+          </div>
+        </div>
+        <div class="bottom">
+          <div>
+            <span class="kbd">W</span><span class="kbd">A</span
+            ><span class="kbd">S</span><span class="kbd">D</span> или стрелки —
+            движение · <span class="kbd">E</span> действие
+          </div>
+          <div style="display: flex; gap: 5px">
+            <button id="standBtn" class="action-btn" style="display: none">
+              F · Встать</button
+            ><button id="act" class="action-btn">E · действие</button
+            ><button id="runMenu" class="action-btn">Меню</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+quest1_music.mp3 — Frost Waltz, Kevin MacLeod (incompetech.com).
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100516
+Change: MP3 compression.
+
+final_blackout.mp3 — original synthesized effect supplied for Secret Floor.
+
+The remaining recordings were supplied by the organizer. Their authors and
+license terms are pending confirmation before public distribution.
