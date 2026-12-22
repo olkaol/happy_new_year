@@ -1,0 +1,29 @@
+{
+  "work_reward": 4,
+  "arcade": {
+    "length": 4,
+    "show_ms": 2200,
+    "reward": 5
+  },
+  "booth_reward": 10,
+  "cooldown_seconds": 12,
+  "refresh": {
+    "coffee": 8,
+    "cookie": 5,
+    "water": 3,
+    "cat": 5,
+    "iguana": 3
+  },
+  "refreshSeconds": 8,
+  "colleague_reward": 4,
+  "exploration": {
+    "coffee": 10,
+    "cookie": 5,
+    "pet_cat": 10,
+    "pet_iguana": 5,
+    "water_plant": 5,
+    "rest_sofa": 15,
+    "colleague": 5
+  },
+  "booth_hits": 30
+}

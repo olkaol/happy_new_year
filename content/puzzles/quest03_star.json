@@ -1,0 +1,254 @@
+{
+  "colors": [
+    {
+      "id": "teal",
+      "name": "Бирюзовый",
+      "hex": "#1cbcb7",
+      "h": 176
+    },
+    {
+      "id": "blue",
+      "name": "Лазурный",
+      "hex": "#398de6",
+      "h": 211
+    },
+    {
+      "id": "violet",
+      "name": "Лиловый",
+      "hex": "#a470dd",
+      "h": 271
+    },
+    {
+      "id": "rose",
+      "name": "Малиновый",
+      "hex": "#db528f",
+      "h": 331
+    },
+    {
+      "id": "amber",
+      "name": "Янтарный",
+      "hex": "#e2a235",
+      "h": 38
+    },
+    {
+      "id": "green",
+      "name": "Изумрудный",
+      "hex": "#4eb779",
+      "h": 145
+    }
+  ],
+  "icons": [
+    {
+      "id": "support",
+      "label": "Поддерживаю коллег",
+      "colors": {
+        "a": "#772c4c",
+        "b": "#dc5071",
+        "c": "#ff8194",
+        "d": "#ffe2cb"
+      },
+      "p": [
+        ".aa...aa.",
+        "abba.abba",
+        "abccaccba",
+        "abdcbbbba",
+        ".abbcbba.",
+        "..abbba..",
+        "...aba...",
+        "....a...."
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "Делюсь знаниями",
+      "colors": {
+        "a": "#76513a",
+        "b": "#eccf8a",
+        "c": "#fff2c6",
+        "d": "#9d7347",
+        "e": "#49a6a2"
+      },
+      "p": [
+        ".aaaaaaa.",
+        "abccaccba",
+        "acddaddca",
+        "acccaccca",
+        "acdcaedca",
+        "acccaccca",
+        "abbbabbba",
+        ".aaaaaaa."
+      ]
+    },
+    {
+      "id": "ideas",
+      "label": "Нахожу нестандартные решения",
+      "colors": {
+        "a": "#976027",
+        "b": "#edb640",
+        "c": "#ffef9f",
+        "d": "#fff9da",
+        "e": "#a2a3ae",
+        "f": "#514b62"
+      },
+      "p": [
+        "...aaa...",
+        "..abcca..",
+        ".abcccca.",
+        ".acdccca.",
+        ".abcccca.",
+        "..abbba..",
+        "...aea...",
+        "...efe...",
+        "....f...."
+      ]
+    },
+    {
+      "id": "recognize",
+      "label": "Замечаю вклад других",
+      "colors": {
+        "a": "#986127",
+        "b": "#f4bd4e",
+        "c": "#fff0a1",
+        "d": "#bd7a2c"
+      },
+      "p": [
+        "....a....",
+        "...aba...",
+        "...aca...",
+        "aabccbaa.",
+        ".abcccba.",
+        "..abcba..",
+        "..ababa..",
+        ".ada.ada.",
+        ".a.....a."
+      ]
+    },
+    {
+      "id": "dreams",
+      "label": "Помогаю воплощать мечты",
+      "colors": {
+        "a": "#87663d",
+        "b": "#f5d774",
+        "c": "#fff5c3",
+        "d": "#b7dcee"
+      },
+      "p": [
+        "....aa...",
+        "...abc...",
+        "..abca...",
+        "..abca.d.",
+        "..abca...",
+        "..abcca..",
+        "...abbba.",
+        "....aaa..",
+        "........."
+      ]
+    },
+    {
+      "id": "memes",
+      "label": "Кидаю мемы в чат",
+      "colors": {
+        "a": "#945c30",
+        "b": "#f2b947",
+        "c": "#ffe48a",
+        "d": "#473c4e",
+        "e": "#ed786e"
+      },
+      "p": [
+        "..aaaaa..",
+        ".abcccba.",
+        "abcccccba",
+        "acdcccdca",
+        "accccccaa",
+        "acecdceca",
+        "abadddaba",
+        ".abbbbba.",
+        "..aaaaa.."
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Создаю ИИ-агентов",
+      "colors": {
+        "a": "#394e68",
+        "b": "#70a9b5",
+        "c": "#b8e4df",
+        "d": "#2c4858",
+        "e": "#f9d96e"
+      },
+      "p": [
+        "....e....",
+        "....a....",
+        "..aaaaa..",
+        ".abcccba.",
+        "aacdcdaa.",
+        "aacccdaa.",
+        ".abcdcba.",
+        "..aaaaa..",
+        "..a...a.."
+      ]
+    },
+    {
+      "id": "client",
+      "label": "Делаю всё ради клиента",
+      "colors": {
+        "a": "#30495f",
+        "b": "#75c5d5",
+        "c": "#bee8df",
+        "d": "#ead28e"
+      },
+      "p": [
+        "..aaaaa..",
+        ".abcccba.",
+        "ab.....ba",
+        "ab.....ba",
+        "abc...cba",
+        "abc...cba",
+        ".aa...aa.",
+        ".......a.",
+        "....dda.."
+      ]
+    },
+    {
+      "id": "initiative",
+      "label": "Проявляю инициативу",
+      "colors": {
+        "a": "#99652c",
+        "b": "#efb33d",
+        "c": "#fff0ae"
+      },
+      "p": [
+        ".....aa..",
+        "....aba..",
+        "...abba..",
+        "..acba...",
+        ".acbba...",
+        "aabbba...",
+        "...aba...",
+        "..aba....",
+        ".aa......"
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Превращаю хаос в порядок",
+      "colors": {
+        "a": "#604a84",
+        "b": "#9e8de0",
+        "c": "#d3c7f7",
+        "d": "#463a6a"
+      },
+      "p": [
+        ".aaaaaaa.",
+        "abcccccba",
+        "acaaaaaca",
+        "acabbaca.",
+        "acabbaca.",
+        "acaaaaaca",
+        "abcccccba",
+        ".aaaaaaa.",
+        "........."
+      ]
+    }
+  ]
+}

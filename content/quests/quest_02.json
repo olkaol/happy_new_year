@@ -1,0 +1,50 @@
+{
+  "title": "Дело о пропавших письмах",
+  "goals": {
+    "guest": "Поговори с гостем",
+    "library": "Найди ответ в библиотеке (серверной)",
+    "computer": "Проверь файлы на рабочем компьютере в библиотеке",
+    "report": "Сообщи Деду Морозу, что почта снова работает",
+    "kitchen": "Приготовь двух снеговиков-помощников в сервисной кухне",
+    "delivery": "Передай помощников Деду Морозу"
+  },
+  "logItem": "Журнал отправлений",
+  "visitor": {
+    "id": "ded_moroz_q2",
+    "asset": "ded_moroz",
+    "room": "lobby",
+    "x": 317,
+    "y": 752,
+    "w": 66,
+    "h": 102,
+    "depth": 854,
+    "draw": [
+      286,
+      733,
+      128,
+      128
+    ],
+    "path": "assets/characters/ded_moroz_idle_front.png",
+    "render_group": "ded_moroz_q2",
+    "render_order": 0
+  },
+  "sourceTitle": "Вместе достигаем большего",
+  "rewardId": "together_ornament",
+  "introTimer": "До следующего дня",
+  "locations": {
+    "guest": "Лобби",
+    "library": "Библиотека (серверная)",
+    "computer": "Библиотека (серверная)",
+    "report": "Лобби",
+    "kitchen": "Сервисная кухня",
+    "delivery": "Лобби"
+  },
+  "targets": {
+    "guest": "ded_moroz",
+    "library": "ghost",
+    "computer": "quest02_computer",
+    "report": "ded_moroz",
+    "kitchen": "mix_snowmen",
+    "delivery": "ded_moroz"
+  }
+}
